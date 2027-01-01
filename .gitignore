@@ -1,0 +1,7 @@
+# Ignore the API token + editor/OS noise
+config.json
+*.local.json
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

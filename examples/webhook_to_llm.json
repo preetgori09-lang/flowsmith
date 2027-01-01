@@ -1,0 +1,58 @@
+{
+  "name": "Webhook to LLM reply",
+  "nodes": [
+    {
+      "parameters": { "path": "ask-ai", "httpMethod": "POST" },
+      "id": "n-1",
+      "name": "Receive question",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a concise assistant. Answer the user's question in at most two sentences. Question: {{ $json.body.question }}",
+        "hasOutputParser": true
+      },
+      "id": "n-2",
+      "name": "Ask LLM",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": { "apiKey": "YOUR_OPENAI_API_KEY" }
+      },
+      "id": "n-3",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [180, 200]
+    },
+    {
+      "parameters": { "schemaType": "fromJson", "jsonSchema": "{\"type\":\"object\",\"properties\":{\"answer\":{\"type\":\"string\"}}}" },
+      "id": "n-4",
+      "name": "Structured Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [460, 200]
+    },
+    {
+      "parameters": { "respondWith": "firstIncomingItem" },
+      "id": "n-5",
+      "name": "Reply to caller",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [440, 0]
+    }
+  ],
+  "connections": {
+    "Receive question": { "main": [[{ "node": "Ask LLM", "type": "main", "index": 0 }]] },
+    "OpenAI Chat Model": { "ai_languageModel": [[{ "node": "Ask LLM", "type": "ai_languageModel", "index": 0 }]] },
+    "Structured Output": { "ai_outputParser": [[{ "node": "Ask LLM", "type": "ai_outputParser", "index": 0 }]] },
+    "Ask LLM": { "main": [[{ "node": "Reply to caller", "type": "main", "index": 0 }]] }
+  }
+}

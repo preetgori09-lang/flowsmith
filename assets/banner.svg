@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="0.55" stop-color="#151228"/>
+      <stop offset="1" stop-color="#1f1030"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ea4b71"/>
+      <stop offset="1" stop-color="#ff9d5c"/>
+    </linearGradient>
+    <linearGradient id="glowline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#ea4b71"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ea4b71" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ea4b71" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <!-- dotted grid -->
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.4" fill="#ffffff" opacity="0.05"/>
+  </pattern>
+  <rect width="1280" height="400" fill="url(#dots)"/>
+  <ellipse cx="880" cy="200" rx="360" ry="200" fill="url(#halo)"/>
+
+  <!-- left: prompt bubble -->
+  <rect x="70" y="120" width="300" height="160" rx="20" fill="#1b2130" stroke="#2d3550" stroke-width="2"/>
+  <text x="98" y="168" font-size="26" fill="#e8ecf6" font-weight="600">&gt; make me a workflow</text>
+  <text x="98" y="204" font-size="26" fill="#e8ecf6" font-weight="600">that emails me every</text>
+  <text x="98" y="240" font-size="26" fill="#ff9d5c" font-weight="700">morning ☕</text>
+  <circle cx="70" cy="200" r="6" fill="url(#accent)"/>
+
+  <!-- connector: bubble to canvas -->
+  <path d="M 370 200 C 440 200, 440 150, 505 150" fill="none" stroke="url(#glowline)" stroke-width="3.5" stroke-dasharray="1 9" stroke-linecap="round"/>
+  <path d="M 370 200 C 450 200, 460 262, 545 262" fill="none" stroke="url(#glowline)" stroke-width="3.5" stroke-dasharray="1 9" stroke-linecap="round"/>
+
+  <!-- node canvas -->
+  <g>
+    <!-- trigger node -->
+    <rect x="505" y="118" width="120" height="64" rx="14" fill="#241a3d" stroke="#7c5cff" stroke-width="2"/>
+    <circle cx="505" cy="150" r="6" fill="#7c5cff"/>
+    <circle cx="625" cy="150" r="6" fill="#7c5cff"/>
+    <text x="565" y="147" font-size="20" text-anchor="middle" fill="#cfc6ff">⏰</text>
+    <text x="565" y="168" font-size="13" text-anchor="middle" fill="#a89fe0">Cron</text>
+    <!-- code node -->
+    <rect x="690" y="180" width="120" height="64" rx="14" fill="#241a3d" stroke="#ea4b71" stroke-width="2"/>
+    <circle cx="690" cy="212" r="6" fill="#ea4b71"/>
+    <circle cx="810" cy="212" r="6" fill="#ea4b71"/>
+    <text x="750" y="209" font-size="20" text-anchor="middle" fill="#ffc9d8">{"</>"}</text>
+    <text x="750" y="230" font-size="13" text-anchor="middle" fill="#e0a3bb">Fetch news</text>
+    <!-- action node -->
+    <rect x="875" y="240" width="120" height="64" rx="14" fill="#241a3d" stroke="#ff9d5c" stroke-width="2"/>
+    <circle cx="875" cy="272" r="6" fill="#ff9d5c"/>
+    <circle cx="995" cy="272" r="6" fill="#ff9d5c"/>
+    <text x="935" y="269" font-size="20" text-anchor="middle" fill="#ffe1c4">✉️</text>
+    <text x="935" y="290" font-size="13" text-anchor="middle" fill="#e8c19a">Email me</text>
+
+    <path d="M 625 150 C 660 150, 660 212, 690 212" fill="none" stroke="url(#glowline)" stroke-width="2.5"/>
+    <path d="M 810 212 C 845 212, 845 272, 875 272" fill="none" stroke="url(#glowline)" stroke-width="2.5"/>
+  </g>
+
+  <!-- right: title block -->
+  <text x="1040" y="178" font-size="52" font-weight="800" fill="#ffffff">Flow<tspan fill="url(#accent)">Smith</tspan></text>
+  <text x="1040" y="214" font-size="19" fill="#9aa4bf">plain English in,</text>
+  <text x="1040" y="240" font-size="19" fill="#9aa4bf">automations out.</text>
+  <rect x="1040" y="266" width="180" height="40" rx="20" fill="none" stroke="url(#accent)" stroke-width="2"/>
+  <text x="1130" y="292" font-size="16" text-anchor="middle" fill="#ff8fa8" font-weight="600">AI agent skill ✦ n8n</text>
+</svg>
