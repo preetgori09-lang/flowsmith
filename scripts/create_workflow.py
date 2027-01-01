@@ -179,12 +179,13 @@ def main():
     errors = []
     for payload in payloads:
         payload = json.loads(json.dumps(payload))
-        for stale in ("id", "createdAt", "updatedAt", "versionId"):
+        for stale in ("id", "createdAt", "updatedAt", "versionId", "active"):
             payload.pop(stale, None)
-        payload["active"] = bool(active)
+        if "settings" not in payload:
+            payload["settings"] = {}
         if override_name and len(payloads) == 1:
             payload["name"] = override_name
-        status, body = http_json(BASE_URL + "/api/v1/workflows", data=payload, method="PUT")
+        status, body = http_json(BASE_URL + "/api/v1/workflows", data=payload, method="POST")
         if status in (200, 201):
             created.append({"workflow_id": body.get("id"), "name": body.get("name"),
                             "active": bool(body.get("active"))})
